@@ -86,7 +86,7 @@ html[data-theme="pride"] .site-mark .tail { stroke: url(#squirrel-pride); }
   .site-cols { grid-template-columns: 14.5rem minmax(0,1fr); }
 }
 
-.site-rail { display: none; }
+.site-rail { min-width: 0; }
 @media (min-width: 58rem) {
   .site-rail { display: block; align-self: start; position: sticky; top: 1rem;
     max-height: calc(100vh - 2rem); overflow: auto; }
@@ -103,22 +103,31 @@ html[data-theme="pride"] .site-mark .tail { stroke: url(#squirrel-pride); }
 .treewrap .is-current > a,
 .treewrap a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 .treewrap { padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px dashed var(--rule); }
-.treewrap .site-nav__trunk > a { display: none; }
-
-/* ---------- long feed lists: show first N, expand on demand ---------- */
-/* theme.js marks entries past the cap with data-overflow and adds a
-   "… N more" toggle. The current page's entry always stays visible. */
-.treewrap ul > li.site-nav__satellite[data-overflow] { display: none; }
-.treewrap ul.nav-expanded > li.site-nav__satellite[data-overflow] { display: block; }
-.treewrap ul > li.site-nav__satellite.is-current,
-.treewrap ul > li.site-nav__satellite.is-ancestor { display: block; }
-.nav-more { margin: .2rem 0 .1rem; }
-.nav-more > button {
-  display: block; width: 100%; text-align: left;
-  padding: .16rem .4rem; border-radius: 6px; border: 0; background: none;
-  color: var(--muted); font: inherit; font-size: .8rem; cursor: pointer;
+.treewrap .site-nav__trunk > ul { padding: 0; margin: .4rem 0 0; border: 0; }
+.treewrap a { overflow-wrap: anywhere; }
+.treewrap .site-nav__trunk > ul > li > a { font-weight: 600; }
+.nav-menu, .nav-toggle {
+  font: .82rem var(--mono); color: var(--accent); background: none;
+  border: 0; cursor: pointer; border-radius: 6px;
 }
-.nav-more > button:hover { color: var(--accent); background: rgba(94,234,212,.06); }
+.nav-menu::before, .nav-toggle::before { content: "▸"; }
+.nav-menu[aria-expanded="true"]::before, .nav-toggle[aria-expanded="true"]::before { content: "▾"; }
+.treewrap li:has(> .nav-toggle) { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.nav-toggle { width: 2rem; height: 2rem; }
+.nav-toggle ~ ul { grid-column: 1 / -1; }
+.nav-toggle + a { padding-block: .38rem; font-weight: 600; }
+.nav-toggle[aria-expanded="false"] ~ ul { display: none; }
+.nav-toggle:hover, .nav-menu:hover { background: var(--panel); }
+.nav-menu { display: none; }
+@media (width < 58rem) {
+  .site-toc { display: none; }
+  .nav-menu:not([hidden]) { display: block; padding: .65rem .4rem; width: 100%; text-align: left; border: 1px solid var(--rule); }
+  .nav-menu::before { margin-right: .6rem; }
+  .nav-menu:not([hidden])[aria-expanded="false"] + .treewrap { display: none; }
+  .treewrap { max-height: 55vh; overflow: auto; margin: .5rem 0 0; }
+  .treewrap a { padding-block: .75rem; }
+  .nav-toggle { width: 2.75rem; height: 2.75rem; }
+}
 
 /* ---------- toc ---------- */
 .site-toc { font-size: .86rem; }

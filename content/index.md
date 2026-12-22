@@ -43,6 +43,7 @@ spelled right.
 - [[reviews/index]] — long-form AI software reviews. What I actually used, what broke, what stuck.
 - [[dev/index]] — development: tools, repos, techniques worth stealing.
 - [[tech/index]] — technology shit: everything that is exactly that.
+- [[politics/index]] — who makes the rules, who gets a pass, and who gets the bill.
 - [[videos/index]] — silly videos. No review, no summary, just the video.
 
 ## How filing works
