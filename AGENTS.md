@@ -13,6 +13,7 @@ content/            site source (markdown + strict frontmatter)
   index.md          trunk page
   log/              the feed — every link enters here first, YYYY-MM-DD-slug.md
   dev/              development bucket
+  politics/         politics and public policy, including tech crossover stories
   tech/             technology shit bucket
   videos/           silly videos bucket
   mac/              the Mac shelf — long-lived Mac software writeups
@@ -132,6 +133,9 @@ Everything enters `content/log/` as a draft. Then:
 - **dev** — tools/repos/techniques usable for building things.
 - **tech** — technology shit: industry news, AI discourse, hardware,
   drama. Default bucket when unsure.
+- **politics** — government, elections, public policy, and power. For
+  crossover stories, link the published original from `content/politics/index.md`
+  instead of copying the post.
 - **reviews** — gets promoted here only when the owner has actually
   used the thing long enough for a writeup; agents draft stubs, never
   final verdicts.

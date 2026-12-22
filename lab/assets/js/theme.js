@@ -25,37 +25,32 @@
   });
 })();
 
-/* ---------- nav feed limiting ----------
-   Long satellite lists (e.g. a month hub with many log entries) collapse to
-   the first N entries (N from data-nav-max on the <ul>, default 10) behind a
-   "… N more" toggle. The current page's entry always stays visible. Pure
-   progressive enhancement: the nav works without JS. */
+// Keep section links navigable independently of their disclosure buttons.
 (() => {
-  const CAP = 10;
-  document.querySelectorAll(".treewrap nav ul, nav.treewrap ul, .treewrap > nav ul, .treewrap ul").forEach((ul) => {
-    if (ul.closest(".site-toc")) return; // never touch the TOC
-    const items = ul.querySelectorAll(":scope > li.site-nav__satellite");
-    const overflow = items.length - CAP;
-    if (overflow <= 0) return;
-    ul.setAttribute("data-nav-max", String(CAP));
+  const tree = document.querySelector(".treewrap");
+  const menu = document.querySelector(".nav-menu");
+  if (!tree || !menu) return;
 
-    items.forEach((li, i) => {
-      if (i >= CAP) li.setAttribute("data-overflow", "");
+  function disclosure(button, id, open) {
+    button.setAttribute("aria-controls", id);
+    button.setAttribute("aria-expanded", String(open));
+    button.addEventListener("click", () => {
+      button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
     });
+  }
 
-    const more = document.createElement("li");
-    more.className = "nav-more";
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = `\u2026 ${overflow} more`;
-    btn.addEventListener("click", () => {
-      ul.classList.add("nav-expanded");
-      ul.querySelectorAll("[data-overflow]").forEach((li) =>
-        li.removeAttribute("data-overflow"),
-      );
-      more.remove();
-    });
-    more.appendChild(btn);
-    ul.appendChild(more);
+  tree.querySelectorAll(".site-nav__satellite > ul").forEach((list, i) => {
+    const link = list.parentElement.querySelector(":scope > a");
+    if (!link) return;
+    const button = document.createElement("button");
+    button.className = "nav-toggle";
+    button.type = "button";
+    button.setAttribute("aria-label", "Toggle " + link.textContent);
+    list.id = "section-" + i;
+    disclosure(button, list.id, !!list.parentElement.querySelector('[aria-current="page"]'));
+    link.before(button);
   });
+
+  disclosure(menu, tree.id, false);
+  menu.hidden = false;
 })();
